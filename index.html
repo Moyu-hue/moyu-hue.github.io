@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天气提醒</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icons/icon-192x192.png" type="image/png">
+    <meta name="theme-color" content="#4A90E2">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>天气提醒</h1>
+            <button id="settings-btn">设置</button>
+        </header>
+        
+        <main>
+            <div id="weather-container">
+                <div id="current-weather">
+                    <div class="weather-icon" id="weather-icon"></div>
+                    <div class="temperature" id="temperature">--°C</div>
+                    <div class="weather-desc" id="weather-desc">加载中...</div>
+                    <div class="city" id="city">--</div>
+                </div>
+                
+                <div id="weather-details">
+                    <div class="detail-item">
+                        <span class="detail-label">体感温度</span>
+                        <span class="detail-value" id="feels-like">--°C</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">湿度</span>
+                        <span class="detail-value" id="humidity">--%</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">风速</span>
+                        <span class="detail-value" id="wind-speed">-- m/s</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">气压</span>
+                        <span class="detail-value" id="pressure">-- hPa</span>
+                    </div>
+                </div>
+                
+                <div id="forecast-container">
+                    <h2>24小时预报</h2>
+                    <div id="forecast-list"></div>
+                </div>
+                
+                <div id="weather-tips">
+                    <h2>天气建议</h2>
+                    <p id="tips-content">加载中...</p>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>© 2026 天气提醒</p>
+        </footer>
+    </div>
+    
+    <!-- 设置弹窗 -->
+    <div id="settings-modal" class="modal">
+        <div class="modal-content">
+            <h2>设置</h2>
+            <div class="form-group">
+                <label for="city-input">城市</label>
+                <input type="text" id="city-input" placeholder="输入城市名称">
+            </div>
+            <div class="form-group">
+                <label for="notification-time">提醒时间</label>
+                <input type="time" id="notification-time">
+            </div>
+            <div class="form-group">
+                <label for="temp-unit">温度单位</label>
+                <select id="temp-unit">
+                    <option value="metric">摄氏度 (°C)</option>
+                    <option value="imperial">华氏度 (°F)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="enable-notifications">
+                    启用推送通知
+                </label>
+            </div>
+            <div class="modal-buttons">
+                <button id="save-settings">保存</button>
+                <button id="close-settings">取消</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('service-worker.js')
+                    .then(function(registration) {
+                        console.log('Service Worker 注册成功:', registration.scope);
+                    })
+                    .catch(function(error) {
+                        console.log('Service Worker 注册失败:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
